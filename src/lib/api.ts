@@ -1,7 +1,12 @@
 import { createFetch, createSchema } from "@better-fetch/fetch";
 import * as z from "zod";
 import { encoding } from "./encoding";
-import { Customer, CustomersResponse, Id } from "./schemas/customer";
+import {
+	Customer,
+	CustomersResponse,
+	type CustomerWithId,
+	Id,
+} from "./schemas/customer";
 import { NewTraining, TrainingWithCustomer } from "./schemas/training";
 
 const API = import.meta.env.VITE_API_URL;
@@ -24,7 +29,7 @@ const schema = createSchema(
 
 const $fetch = createFetch({ baseURL: API, schema, throw: true });
 
-export async function getCustomers() {
+export async function getCustomers(): Promise<CustomerWithId[]> {
 	return await $fetch("/customers");
 }
 
@@ -41,7 +46,7 @@ export async function deleteCustomer(id: number) {
 	await $fetch("@delete/customers/:id", { params: { id } });
 }
 
-export async function getTrainings() {
+export async function getTrainings(): Promise<TrainingWithCustomer[]> {
 	return await $fetch("/gettrainings");
 }
 
