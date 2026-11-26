@@ -12,12 +12,16 @@ import {
 	QueryClient,
 	QueryClientProvider,
 } from "@tanstack/react-query";
+import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element #root not found");
+
+// AG Grid features are modules. Register all free ones once, before any grid renders.
+ModuleRegistry.registerModules([AllCommunityModule]);
 
 // Any failed write shows a toast. Failed reads are shown by the page itself.
 const queryClient = new QueryClient({
