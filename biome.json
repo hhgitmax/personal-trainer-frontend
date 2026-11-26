@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!dist", "!public", "!src/components/ui"]
+		"includes": ["**", "!dist", "!public"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -30,11 +30,6 @@
 			"source": {
 				"organizeImports": "on"
 			}
-		}
-	},
-	"css": {
-		"parser": {
-			"tailwindDirectives": true
 		}
 	}
 }
