@@ -63,16 +63,14 @@ const TrainingForm = z.object({
 		.describe("Date"),
 	// Number inputs give strings.
 	duration: z.coerce
-		.number()
+		.number("Enter a duration")
 		.int()
 		.positive()
-		.default(60)
 		.describe("Duration (min)"),
 	activity: z
-		.string()
+		.string("Enter an activity")
 		.trim()
 		.min(1, "Enter an activity")
-		.default("")
 		.describe("Activity"),
 });
 
@@ -92,5 +90,11 @@ function AddTrainingForm({ customerId }: { customerId: number }) {
 		);
 	}
 
-	return <AutoForm schema={new ZodProvider(TrainingForm)} onSubmit={save} />;
+	return (
+		<AutoForm
+			schema={new ZodProvider(TrainingForm)}
+			defaultValues={{ duration: 60 }}
+			onSubmit={save}
+		/>
+	);
 }

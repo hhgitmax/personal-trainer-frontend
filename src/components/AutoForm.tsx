@@ -34,8 +34,6 @@ export function AutoForm(
 			withSubmit
 			// define a new type to build a form with
 			formComponents={{ datetime: DateTimeField }}
-			// Keep "" as "" to not confuse zod defaults
-			formProps={{ removeEmptyValue: false }}
 			{...props}
 		/>
 	);

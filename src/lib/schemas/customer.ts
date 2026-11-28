@@ -20,32 +20,25 @@ export const customerUrl = z.codec(z.url(), positiveInt, {
 	encode: (id) => `${CUSTOMERS_URL}${id}`,
 });
 
+/**
+ * Text the user must fill in. The message covers every kind of empty:
+ * missing (form), null (grid) and "". `.describe()` gives the form label.
+ * No `.default()`: Zod skips the checks when a default fills in a missing value.
+ */
+function required(label: string) {
+	const message = `${label} is required`;
+	return z.string(message).min(1, message).describe(label);
+}
+
 /** Base customer type. Also the form state and the POST/PUT body. */
 export const Customer = z.object({
-	// `.describe()` gives the form label, `.default("")` the empty form value.
-	firstname: z
-		.string()
-		.min(1, "First name is required")
-		.default("")
-		.describe("First name"),
-	lastname: z
-		.string()
-		.min(1, "Last name is required")
-		.default("")
-		.describe("Last name"),
-	email: z.email().default("").describe("Email"),
-	phone: z.string().min(1, "Phone is required").default("").describe("Phone"),
-	streetaddress: z
-		.string()
-		.min(1, "Address is required")
-		.default("")
-		.describe("Address"),
-	postcode: z
-		.string()
-		.min(1, "Postcode is required")
-		.default("")
-		.describe("Postcode"),
-	city: z.string().min(1, "City is required").default("").describe("City"),
+	firstname: required("First name"),
+	lastname: required("Last name"),
+	email: z.email("Invalid email address").describe("Email"),
+	phone: required("Phone"),
+	streetaddress: required("Address"),
+	postcode: required("Postcode"),
+	city: required("City"),
 });
 export type Customer = z.infer<typeof Customer>;
 
