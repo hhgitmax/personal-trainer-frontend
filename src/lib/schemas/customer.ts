@@ -7,6 +7,7 @@ import * as z from "zod";
 
 const positiveInt = z.int().positive();
 export const Id = z.object({ id: positiveInt });
+export type Id = z.infer<typeof Id>;
 
 // The API (Spring HAL) names customers by URL. This codec converts at the
 // boundary so the rest of the app only sees numeric ids.
@@ -21,15 +22,30 @@ export const customerUrl = z.codec(z.url(), positiveInt, {
 
 /** Base customer type. Also the form state and the POST/PUT body. */
 export const Customer = z.object({
-	firstname: z.string().min(1),
-	lastname: z.string().min(1),
-	// The server can return invalid emails, which would crash the whole report.
-	// Allow strings instead of emails here, a good TODO here would be to highlight it with red in a table
-	email: z.string(),
-	phone: z.string(),
-	streetaddress: z.string(),
-	postcode: z.string(),
-	city: z.string(),
+	// `.describe()` gives the form label, `.default("")` the empty form value.
+	firstname: z
+		.string()
+		.min(1, "First name is required")
+		.default("")
+		.describe("First name"),
+	lastname: z
+		.string()
+		.min(1, "Last name is required")
+		.default("")
+		.describe("Last name"),
+	email: z.email().default("").describe("Email"),
+	phone: z.string().min(1, "Phone is required").default("").describe("Phone"),
+	streetaddress: z
+		.string()
+		.min(1, "Address is required")
+		.default("")
+		.describe("Address"),
+	postcode: z
+		.string()
+		.min(1, "Postcode is required")
+		.default("")
+		.describe("Postcode"),
+	city: z.string().min(1, "City is required").default("").describe("City"),
 });
 export type Customer = z.infer<typeof Customer>;
 
@@ -39,7 +55,10 @@ export function fullName(customer: Customer): string {
 }
 
 /** Customer with its id. What the app works with. */
-export const CustomerWithId = z.object({ ...Customer.shape, ...Id.shape });
+export const CustomerWithId = z.object({
+	...Customer.shape,
+	...Id.shape,
+});
 export type CustomerWithId = z.infer<typeof CustomerWithId>;
 
 /** Parse API response for a single customer, converting the self link to an id. */
