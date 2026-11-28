@@ -17,9 +17,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { App } from "./App";
-import { CustomersPage } from "./pages/CustomersPage";
+import { CustomersPage } from "./pages/customers/CustomersPage";
 import { ErrorPage } from "./pages/ErrorPage";
-import { TrainingsPage } from "./pages/TrainingsPage";
+import { TrainingsPage } from "./pages/trainings/TrainingsPage";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element #root not found");

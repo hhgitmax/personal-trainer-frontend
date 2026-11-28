@@ -1,6 +1,7 @@
 import { Stack, TextInput, useComputedColorScheme } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
 import {
+	type CellEditRequestEvent,
 	type ColDef,
 	colorSchemeDark,
 	colorSchemeLight,
@@ -30,10 +31,15 @@ type Props<T> = {
 	columns: ColDef<T>[];
 	/** Stable row identity, so rows are updated in place after a refetch. */
 	getRowId: (row: T) => string;
+	/**
+	 * Called when a cell edit is committed (Enter). The grid never changes
+	 * `data` itself: the handler saves to the server and the refetch shows it.
+	 */
+	onEdit?: (event: CellEditRequestEvent<T>) => void;
 };
 
 /** Sortable grid with one search box over all columns. */
-export function DataGrid<T>({ data, columns, getRowId }: Props<T>) {
+export function DataGrid<T>({ data, columns, getRowId, onEdit }: Props<T>) {
 	const [search, setSearch] = useState("");
 	const colorScheme = useComputedColorScheme("light");
 
@@ -55,6 +61,11 @@ export function DataGrid<T>({ data, columns, getRowId }: Props<T>) {
 				columnDefs={columns}
 				quickFilterText={search}
 				getRowId={({ data }) => getRowId(data)}
+				readOnlyEdit
+				onCellEditRequest={onEdit}
+				pagination
+				paginationPageSize={10}
+				paginationPageSizeSelector={[5, 10, 20, 50]}
 			/>
 		</Stack>
 	);

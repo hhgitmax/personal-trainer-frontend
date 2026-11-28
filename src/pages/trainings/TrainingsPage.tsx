@@ -3,8 +3,17 @@ import { DataGrid } from "@/components/DataGrid";
 import { useTrainings } from "@/hooks/trainings";
 import { fullName } from "@/lib/schemas/customer";
 import type { TrainingWithCustomer } from "@/lib/schemas/training";
+import { TrainingActions } from "./TrainingActions";
 
 const columns: ColDef<TrainingWithCustomer>[] = [
+	{
+		headerName: "Actions",
+		cellRenderer: TrainingActions,
+		sortable: false,
+		flex: 0,
+		width: 90,
+		getQuickFilterText: () => "",
+	},
 	{ field: "date", type: "dateTime", sort: "desc" },
 	{
 		headerName: "Duration (min)",
