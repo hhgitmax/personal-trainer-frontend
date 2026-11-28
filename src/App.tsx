@@ -1,5 +1,49 @@
-function App() {
-	return <></>;
-}
+import { AppShell, Burger, Group, NavLink, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { Link, Outlet, useLocation } from "react-router";
 
-export default App;
+/** Navbar links. Kept apart from the routes: the menu decides order and labels. */
+const links = [
+	{ to: "/customers", label: "Customers" },
+	{ to: "/trainings", label: "Trainings" },
+];
+
+/** Layout route: header and navbar around the current page. */
+export function App() {
+	const { pathname } = useLocation();
+	// Navbar open state. Only matters on small screens, where the navbar is hidden by default.
+	const [opened, { toggle, close }] = useDisclosure();
+
+	return (
+		<AppShell
+			header={{ height: 60 }}
+			navbar={{ width: 150, breakpoint: "sm", collapsed: { mobile: !opened } }}
+			padding="md"
+		>
+			<AppShell.Header>
+				<Group h="100%" px="md">
+					<Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
+					<Title order={3}>Personal Trainer</Title>
+				</Group>
+			</AppShell.Header>
+
+			<AppShell.Navbar p="sm">
+				{links.map((link) => (
+					<NavLink
+						key={link.to}
+						component={Link}
+						to={link.to}
+						label={link.label}
+						active={pathname === link.to}
+						// Hide the mobile menu after picking a page.
+						onClick={close}
+					/>
+				))}
+			</AppShell.Navbar>
+
+			<AppShell.Main>
+				<Outlet />
+			</AppShell.Main>
+		</AppShell>
+	);
+}

@@ -15,7 +15,11 @@ import {
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { App } from "./App";
+import { CustomersPage } from "./pages/CustomersPage";
+import { ErrorPage } from "./pages/ErrorPage";
+import { TrainingsPage } from "./pages/TrainingsPage";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Root element #root not found");
@@ -36,13 +40,27 @@ const queryClient = new QueryClient({
 	}),
 });
 
+const router = createBrowserRouter([
+	{
+		path: "/",
+		Component: App,
+		// Graceful error handling
+		ErrorBoundary: ErrorPage,
+		children: [
+			{ index: true, element: <Navigate to="/customers" replace /> },
+			{ path: "customers", Component: CustomersPage },
+			{ path: "trainings", Component: TrainingsPage },
+		],
+	},
+]);
+
 createRoot(root).render(
 	<StrictMode>
 		<QueryClientProvider client={queryClient}>
 			<MantineProvider defaultColorScheme="auto">
 				<ModalsProvider>
 					<Notifications />
-					<App />
+					<RouterProvider router={router} />
 				</ModalsProvider>
 			</MantineProvider>
 		</QueryClientProvider>
