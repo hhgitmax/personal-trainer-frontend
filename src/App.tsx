@@ -15,6 +15,7 @@ import { Link, Outlet, useLocation } from "react-router";
 const links = [
 	{ to: "/customers", label: "Customers" },
 	{ to: "/trainings", label: "Trainings" },
+	{ to: "/calendar", label: "Calendar" },
 ];
 
 /** Layout route: header and navbar around the current page. */

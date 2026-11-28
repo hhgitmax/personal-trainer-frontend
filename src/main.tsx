@@ -17,6 +17,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { App } from "./App";
+import { CalendarPage } from "./pages/calendar/CalendarPage";
 import { CustomersPage } from "./pages/customers/CustomersPage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { TrainingsPage } from "./pages/trainings/TrainingsPage";
@@ -50,6 +51,7 @@ const router = createBrowserRouter([
 			{ index: true, element: <Navigate to="/customers" replace /> },
 			{ path: "customers", Component: CustomersPage, ErrorBoundary: ErrorPage },
 			{ path: "trainings", Component: TrainingsPage, ErrorBoundary: ErrorPage },
+			{ path: "calendar", Component: CalendarPage, ErrorBoundary: ErrorPage },
 		],
 	},
 ]);
