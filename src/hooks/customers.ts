@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import {
 	addCustomer,
 	deleteCustomer,
@@ -9,7 +9,7 @@ import type { Customer } from "@/lib/schemas/customer";
 import { invalidate, keys } from "./keys";
 
 export function useCustomers() {
-	return useQuery({ queryKey: keys.customers, queryFn: getCustomers });
+	return useSuspenseQuery({ queryKey: keys.customers, queryFn: getCustomers });
 }
 
 export function useAddCustomer() {

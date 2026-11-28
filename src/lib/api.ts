@@ -57,9 +57,3 @@ export async function addTraining(training: NewTraining) {
 export async function deleteTraining(id: number) {
 	await $fetch("@delete/trainings/:id", { params: { id } });
 }
-
-/** Restores the demo data. Lives at the server root, outside `/api`. */
-export async function resetData() {
-	const response = await fetch(new URL("/reset", API), { method: "POST" });
-	if (!response.ok) throw new Error(`Reset failed: ${response.status}`);
-}

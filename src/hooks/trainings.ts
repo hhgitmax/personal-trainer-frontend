@@ -1,9 +1,9 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { addTraining, deleteTraining, getTrainings } from "@/lib/api";
 import { invalidate, keys } from "./keys";
 
 export function useTrainings() {
-	return useQuery({ queryKey: keys.trainings, queryFn: getTrainings });
+	return useSuspenseQuery({ queryKey: keys.trainings, queryFn: getTrainings });
 }
 
 export function useAddTraining() {

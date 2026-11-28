@@ -8,9 +8,22 @@ import {
 } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { useState } from "react";
+import { Temporal } from "temporal-polyfill";
+import { formatDateTime } from "@/lib/dates";
 
 const lightTheme = themeQuartz.withPart(colorSchemeLight);
 const darkTheme = themeQuartz.withPart(colorSchemeDark);
+
+const defaultColDef: ColDef = { flex: 1, minWidth: 120 };
+
+const columnTypes: Record<string, ColDef> = {
+	/** Temporal.Instant shown and searched as dd.mm.yyyy hh:mm, sorted by time. */
+	dateTime: {
+		valueFormatter: ({ value }) => formatDateTime(value),
+		getQuickFilterText: ({ value }) => formatDateTime(value),
+		comparator: Temporal.Instant.compare,
+	},
+};
 
 type Props<T> = {
 	data: T[];
@@ -35,6 +48,8 @@ export function DataGrid<T>({ data, columns, getRowId }: Props<T>) {
 			{/* Grows to fit all rows, so the page scrolls. Fine for small lists. */}
 			<AgGridReact
 				domLayout="autoHeight"
+				defaultColDef={defaultColDef}
+				columnTypes={columnTypes}
 				theme={colorScheme === "dark" ? darkTheme : lightTheme}
 				rowData={data}
 				columnDefs={columns}

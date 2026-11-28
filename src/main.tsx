@@ -48,8 +48,8 @@ const router = createBrowserRouter([
 		ErrorBoundary: ErrorPage,
 		children: [
 			{ index: true, element: <Navigate to="/customers" replace /> },
-			{ path: "customers", Component: CustomersPage },
-			{ path: "trainings", Component: TrainingsPage },
+			{ path: "customers", Component: CustomersPage, ErrorBoundary: ErrorPage },
+			{ path: "trainings", Component: TrainingsPage, ErrorBoundary: ErrorPage },
 		],
 	},
 ]);

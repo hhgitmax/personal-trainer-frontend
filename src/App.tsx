@@ -1,5 +1,14 @@
-import { AppShell, Burger, Group, NavLink, Title } from "@mantine/core";
+import {
+	AppShell,
+	Burger,
+	Center,
+	Group,
+	Loader,
+	NavLink,
+	Title,
+} from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import { Suspense } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 
 /** Navbar links. Kept apart from the routes: the menu decides order and labels. */
@@ -13,6 +22,12 @@ export function App() {
 	const { pathname } = useLocation();
 	// Navbar open state. Only matters on small screens, where the navbar is hidden by default.
 	const [opened, { toggle, close }] = useDisclosure();
+
+	const loader = (
+		<Center h="50vh">
+			<Loader />
+		</Center>
+	);
 
 	return (
 		<AppShell
@@ -42,7 +57,9 @@ export function App() {
 			</AppShell.Navbar>
 
 			<AppShell.Main>
-				<Outlet />
+				<Suspense key={pathname} fallback={loader}>
+					<Outlet />
+				</Suspense>
 			</AppShell.Main>
 		</AppShell>
 	);

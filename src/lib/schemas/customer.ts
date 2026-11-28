@@ -23,13 +23,20 @@ export const customerUrl = z.codec(z.url(), positiveInt, {
 export const Customer = z.object({
 	firstname: z.string().min(1),
 	lastname: z.string().min(1),
-	email: z.email(),
+	// The server can return invalid emails, which would crash the whole report.
+	// Allow strings instead of emails here, a good TODO here would be to highlight it with red in a table
+	email: z.string(),
 	phone: z.string(),
 	streetaddress: z.string(),
 	postcode: z.string(),
 	city: z.string(),
 });
 export type Customer = z.infer<typeof Customer>;
+
+/** "First Last", for display. */
+export function fullName(customer: Customer): string {
+	return `${customer.firstname} ${customer.lastname}`;
+}
 
 /** Customer with its id. What the app works with. */
 export const CustomerWithId = z.object({ ...Customer.shape, ...Id.shape });
