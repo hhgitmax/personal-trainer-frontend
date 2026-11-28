@@ -5,7 +5,7 @@
 
 import { Temporal } from "temporal-polyfill";
 import * as z from "zod";
-import { Customer, customerUrl, Id } from "./customer";
+import { CustomerWithId, customerUrl, Id } from "./customer";
 
 /** ISO 8601 string with offset <-> Temporal.Instant. */
 const instant = z.codec(
@@ -47,6 +47,6 @@ export const TrainingWithCustomer = z.object({
 	...Training.shape,
 	...Id.shape,
 	// Training id 39 ("jogging") has customer: null
-	customer: z.object({ ...Customer.shape, ...Id.shape }).nullable(),
+	customer: CustomerWithId,
 });
 export type TrainingWithCustomer = z.infer<typeof TrainingWithCustomer>;

@@ -37,8 +37,11 @@ export async function addCustomer(customer: Customer) {
 	await $fetch("@post/customers", { body: customer });
 }
 
-export async function updateCustomer(id: number, customer: Customer) {
-	await $fetch("@put/customers/:id", { params: { id }, body: customer });
+export async function updateCustomer({ id, ...customer }: CustomerWithId) {
+	await $fetch("@put/customers/:id", {
+		params: { id },
+		body: customer,
+	});
 }
 
 /** Also deletes their trainings. */

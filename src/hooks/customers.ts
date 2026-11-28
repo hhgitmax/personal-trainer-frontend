@@ -5,7 +5,6 @@ import {
 	getCustomers,
 	updateCustomer,
 } from "@/lib/api";
-import type { Customer } from "@/lib/schemas/customer";
 import { invalidate, keys } from "./keys";
 
 export function useCustomers() {
@@ -21,8 +20,7 @@ export function useAddCustomer() {
 
 export function useUpdateCustomer() {
 	return useMutation({
-		mutationFn: ({ id, customer }: { id: number; customer: Customer }) =>
-			updateCustomer(id, customer),
+		mutationFn: updateCustomer,
 		onSuccess: invalidate(keys.customers),
 	});
 }
