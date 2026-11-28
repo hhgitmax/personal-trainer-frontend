@@ -16,6 +16,7 @@ const links = [
 	{ to: "/customers", label: "Customers" },
 	{ to: "/trainings", label: "Trainings" },
 	{ to: "/calendar", label: "Calendar" },
+	{ to: "/statistics", label: "Statistics" },
 ];
 
 /** Layout route: header and navbar around the current page. */

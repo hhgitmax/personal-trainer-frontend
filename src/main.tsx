@@ -20,6 +20,7 @@ import { App } from "./App";
 import { CalendarPage } from "./pages/calendar/CalendarPage";
 import { CustomersPage } from "./pages/customers/CustomersPage";
 import { ErrorPage } from "./pages/ErrorPage";
+import { StatisticsPage } from "./pages/statistics/StatisticsPage";
 import { TrainingsPage } from "./pages/trainings/TrainingsPage";
 
 const root = document.getElementById("root");
@@ -52,6 +53,11 @@ const router = createBrowserRouter([
 			{ path: "customers", Component: CustomersPage, ErrorBoundary: ErrorPage },
 			{ path: "trainings", Component: TrainingsPage, ErrorBoundary: ErrorPage },
 			{ path: "calendar", Component: CalendarPage, ErrorBoundary: ErrorPage },
+			{
+				path: "statistics",
+				Component: StatisticsPage,
+				ErrorBoundary: ErrorPage,
+			},
 		],
 	},
 ]);
