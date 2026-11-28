@@ -69,6 +69,7 @@ export function DataGrid<T>({ data, columns, getRowId, onEdit }: Props<T>) {
 					leftSection={<IconSearch size={16} />}
 					value={search}
 					onChange={(event) => setSearch(event.currentTarget.value)}
+					styles={{ input: { fieldSizing: "content", minWidth: 275 } }}
 				/>
 				<Tooltip label="Export CSV">
 					<ActionIcon
