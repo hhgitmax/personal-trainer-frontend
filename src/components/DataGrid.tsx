@@ -1,5 +1,12 @@
-import { Stack, TextInput, useComputedColorScheme } from "@mantine/core";
-import { IconSearch } from "@tabler/icons-react";
+import {
+	ActionIcon,
+	Group,
+	Stack,
+	TextInput,
+	Tooltip,
+	useComputedColorScheme,
+} from "@mantine/core";
+import { IconSearch, IconTableExport } from "@tabler/icons-react";
 import {
 	type CellEditRequestEvent,
 	type ColDef,
@@ -8,7 +15,7 @@ import {
 	themeQuartz,
 } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Temporal } from "temporal-polyfill";
 import { formatDateTime } from "@/lib/dates";
 
@@ -42,17 +49,40 @@ type Props<T> = {
 export function DataGrid<T>({ data, columns, getRowId, onEdit }: Props<T>) {
 	const [search, setSearch] = useState("");
 	const colorScheme = useComputedColorScheme("light");
+	const tableRef = useRef<AgGridReact<T>>(null);
 
+	function exportCsv() {
+		const api = tableRef.current?.api;
+		if (!api) return;
+
+		const columnKeys = api
+			.getColumns()
+			?.filter((column) => column.getColId() !== "actions");
+
+		api.exportDataAsCsv({ columnKeys });
+	}
 	return (
 		<Stack>
-			<TextInput
-				placeholder="Search"
-				leftSection={<IconSearch size={16} />}
-				value={search}
-				onChange={(event) => setSearch(event.currentTarget.value)}
-			/>
+			<Group>
+				<TextInput
+					placeholder="Search"
+					leftSection={<IconSearch size={16} />}
+					value={search}
+					onChange={(event) => setSearch(event.currentTarget.value)}
+				/>
+				<Tooltip label="Export CSV">
+					<ActionIcon
+						variant="subtle"
+						onClick={exportCsv}
+						aria-label="Export CSV"
+					>
+						<IconTableExport />
+					</ActionIcon>
+				</Tooltip>
+			</Group>
 			{/* Grows to fit all rows, so the page scrolls. Fine for small lists. */}
 			<AgGridReact
+				ref={tableRef}
 				domLayout="autoHeight"
 				defaultColDef={defaultColDef}
 				columnTypes={columnTypes}
